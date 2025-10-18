@@ -1,4 +1,5 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Lectura } from "src/lecturas/entities/lectura.entity";
+import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 
 @Entity("lectura-detalle")
 export class LecturaDetalle {
@@ -7,12 +8,12 @@ export class LecturaDetalle {
     id: string;
 
     @Column({type: 'decimal'})
-    variacion_consumo: string;
+    variacion_consumo: number;
 
-    @Column({type: "int4"})
+    @Column({type: "int4", default: 1})
     tipo_lectura: number;
 
-    @Column({type: "varchar", length: 250})
+    @Column({type: "varchar", length: 512})
     observacion: string;
     
     @Column({type: "varchar", length: 512})
@@ -28,11 +29,16 @@ export class LecturaDetalle {
     fecha_lectura: string;
 
     @Column({type: "decimal"})
-    rango_consuma: number
+    rango_consumo: number
 
     @CreateDateColumn()
     createdAt: Date;
 
     @UpdateDateColumn()
     updatedAt: Date;
+
+    //Relación con lectura
+    @ManyToOne(() => Lectura, (lectura) => lectura.lecturaDetalle )
+    @JoinColumn({name: "lectura_detalle"})
+    lectura: Lectura
 }

@@ -11,6 +11,10 @@ export class CreateRutaDesignadaDto {
     @MaxLength(250, {message: "La cuenta no debe exceder los 250 caracteres"})
     cuenta: string;
 
+    @IsNotEmpty({message: "Ingrese la fecha"})
+    @IsString({message: "Ingrese la fecha como string"})
+    fecha: string;
+
     @IsNotEmpty({message: "Ingrese la cuenta"})
     @IsDecimal({}, {message: "La lectura debe ser un número"})
     lectura: string;
@@ -23,4 +27,5 @@ export class CreateRutaDesignadaDto {
 
     @IsUUID("4", {message: "Ingrese un UUID válido de propietario"})
     id_propietario: string;
+    
 }

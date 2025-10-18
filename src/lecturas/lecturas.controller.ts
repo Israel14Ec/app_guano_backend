@@ -22,9 +22,9 @@ export class LecturasController {
     return this.lecturasService.findOne(id);
   }
 
-  @Get('ruta-designada/:id')
-  findOneByRutaDesignada(@Param('id') id: string) {
-    return this.lecturasService.findOneByRutaDesignada(id);
+  @Get('by-ruta/:idRuta')
+  findOneByRutaDesignada(@Param('idRuta') idRuta: string) {
+    return this.lecturasService.getUltimaLecturaData(idRuta);
   }
 
   @Patch(':id')

@@ -2,7 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateRutaDesignadaDto } from './dto/create-ruta_designada.dto';
 import { UpdateRutaDesignadaDto } from './dto/update-ruta_designada.dto';
 import { InjectRepository } from '@nestjs/typeorm';
-import { RutaDesignada } from './entities/ruta_designada.entity';
+import { EstadoRuta, RutaDesignada } from './entities/ruta_designada.entity';
 import { Repository } from 'typeorm';
 import { UsersService } from 'src/users/users.service';
 import { RutaService } from 'src/ruta/ruta.service';
@@ -38,8 +38,8 @@ export class RutaDesignadaService {
     return nuevaRutaDesignada;
   }
 
-  //FindAll con relaciones en base al id_user
-  async findAll({id_user, limit, page} : FindAllRutaDesignadaDto) {
+  //FindAll con relaciones en base al id_user y fecha
+  async findAll({id_user, limit, page, fecha, estado, id_ruta } : FindAllRutaDesignadaDto) {
 
     const limitValor = limit ? +limit : 10;
     const pageValor = page ? +page : 1;
@@ -48,7 +48,14 @@ export class RutaDesignadaService {
       createQueryBuilder('rutaDesignada')
       .innerJoin('rutaDesignada.user', 'user')
       .where(`user.id = :id_user`, {id_user})
-      .orderBy('rutaDesignada.createdAt', 'DESC')
+      .andWhere(`rutaDesignada.fecha = :fecha`, {fecha})
+      .andWhere(`rutaDesignada.id_ruta = :id_ruta`, {id_ruta})
+
+      if(estado) {
+        queryBuilder.andWhere(`rutaDesignada.estado = :estado`, {estado})
+      }
+
+    queryBuilder.orderBy('rutaDesignada.createdAt', 'DESC')
     return paginate<RutaDesignada>(queryBuilder, {limit: limitValor, page: pageValor});
   }
 
@@ -75,6 +82,16 @@ export class RutaDesignadaService {
     return {
       message: "Ruta designada actualizada",
       data: rutaUpdate
+    }
+  }
+
+  async changeEstadoRuta (id: string, estado: EstadoRuta) {
+    const rutaDesignada = await this.findOne(id);
+    rutaDesignada.estado = estado
+    const desEdit = await this.rutaDesignadaRepository.save(rutaDesignada);
+    return {
+      message: "Estado cambiado a: ", estado,
+      data: desEdit
     }
   }
 

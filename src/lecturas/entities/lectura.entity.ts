@@ -1,3 +1,4 @@
+import { LecturaDetalle } from 'src/lectura_detalle/entities/lectura_detalle.entity';
 import { RutaDesignada } from 'src/ruta_designada/entities/ruta_designada.entity';
 import {
   Column,
@@ -5,6 +6,7 @@ import {
   Entity,
   JoinColumn,
   ManyToOne,
+  OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
@@ -48,6 +50,10 @@ export class Lectura {
   @ManyToOne(() => RutaDesignada, (ruta) => ruta.lecturaEntity)
   @JoinColumn({ name: 'id_ruta_designada' })
   rutaDesignada: RutaDesignada;
+
+  //Relación con lectura_detalle
+  @OneToMany(() => LecturaDetalle, (detalle) => detalle.lectura)
+  lecturaDetalle: LecturaDetalle[]
 
   @CreateDateColumn()
   createdAt: Date;

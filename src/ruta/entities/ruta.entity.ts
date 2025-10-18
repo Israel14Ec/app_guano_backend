@@ -13,6 +13,9 @@ export class Ruta {
     @Column({type: 'varchar', length: 250})
     sector: string;
 
+    @Column({type: 'varchar', length: 250})
+    nombre: string;
+
     @CreateDateColumn()
     createdAt: Date;
 

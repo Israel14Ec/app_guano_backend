@@ -13,6 +13,11 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 
+export enum EstadoRuta {
+  COMPLETO = 'completo',
+  PENDIENTE = 'pendiente',
+}
+
 @Entity('ruta_designada')
 export class RutaDesignada {
   @PrimaryGeneratedColumn('uuid')
@@ -26,6 +31,12 @@ export class RutaDesignada {
 
   @Column({ type: 'decimal' })
   lectura: number;
+
+  @Column({ type: 'date' })
+  fecha: string;
+
+  @Column({ type: 'enum', enum: EstadoRuta, default: EstadoRuta.PENDIENTE })
+  estado: EstadoRuta;
 
   //Relación con user
   @ManyToOne(() => User, (user) => user.rutasDesignadas)
@@ -50,5 +61,5 @@ export class RutaDesignada {
 
   //Relación inversa como lectura
   @OneToMany(() => Lectura, (lectura) => lectura.rutaDesignada)
-  lecturaEntity: Lectura[]
+  lecturaEntity: Lectura[];
 }

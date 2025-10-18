@@ -12,5 +12,8 @@ import { LecturasService } from './lecturas.service';
   ],
   controllers: [LecturasController],
   providers: [LecturasService],
+  exports: [
+    LecturasService
+  ]
 })
 export class LecturasModule {}

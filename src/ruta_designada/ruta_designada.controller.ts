@@ -3,6 +3,7 @@ import { RutaDesignadaService } from './ruta_designada.service';
 import { CreateRutaDesignadaDto } from './dto/create-ruta_designada.dto';
 import { UpdateRutaDesignadaDto } from './dto/update-ruta_designada.dto';
 import { FindAllRutaDesignadaDto } from './dto/find-all-ruta_designada.dto';
+import { EstadoRuta } from './entities/ruta_designada.entity';
 
 @Controller('api/v1/ruta-designada')
 export class RutaDesignadaController {
@@ -15,8 +16,7 @@ export class RutaDesignadaController {
 
   @Get()
   findAll(@Query() findAllRutaDesinada : FindAllRutaDesignadaDto) {
-    let { id_user, limit, page } = findAllRutaDesinada;
-    return this.rutaDesignadaService.findAll({id_user, limit, page});
+    return this.rutaDesignadaService.findAll(findAllRutaDesinada);
   }
 
   @Get(':id')
@@ -28,6 +28,12 @@ export class RutaDesignadaController {
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateRutaDesignadaDto: UpdateRutaDesignadaDto) {
     return this.rutaDesignadaService.update(id, updateRutaDesignadaDto);
+  }
+
+  @Patch('change-estado/:id')
+  changeEstado(@Param('id') id: string, @Body("estado") estado: EstadoRuta) {
+    estado = estado ? estado : EstadoRuta.COMPLETO
+    return this.rutaDesignadaService.changeEstadoRuta(id, estado);
   }
 
   @Delete(':id')
